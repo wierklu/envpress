@@ -76,7 +76,7 @@ class AdminEmailLayer implements LayerInterface
         if (!\is_multisite()) {
             $this->applyAdminEmailToCurrentSite($adminEmail);
         } else {
-            $sites = get_sites([
+            $sites = \get_sites([
                 'fields' => 'ids',
                 // The magic -1 does not appear to work here
                 'number' => 1024,
@@ -86,8 +86,6 @@ class AdminEmailLayer implements LayerInterface
                 $this->applyAdminEmailToCurrentSite($adminEmail);
                 \restore_current_blog();
             }
-
-            // TODO: Handle network admin email change confirmations
         }
     }
 
@@ -115,7 +113,7 @@ class AdminEmailLayer implements LayerInterface
             // Update admin email and clear potential pending change
             \update_option('admin_email', $adminEmail, true);
             \delete_option('adminhash');
-		    \delete_option('new_admin_email');
+            \delete_option('new_admin_email');
         }
 
         // Disable admin email verification checks
@@ -123,7 +121,7 @@ class AdminEmailLayer implements LayerInterface
 
         // Disable admin email change confirmations
         \add_filter('send_site_admin_email_change_email', '__return_false');
-        // Added in wp-admins/includes/admin-filters.php
+        // Added in wp-admin/includes/admin-filters.php
         \remove_action(
             'add_option_new_admin_email',
             'update_option_new_admin_email',
@@ -178,8 +176,7 @@ class AdminEmailLayer implements LayerInterface
     {
         global $pagenow;
         if ($pagenow === 'options-general.php') {
-            $html = ob_get_contents();
-            ob_end_clean();
+            $html = ob_get_clean();
 
             // Find and disable the admin email input field
             $html = preg_replace_callback(

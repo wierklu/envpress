@@ -104,6 +104,7 @@ EnvPress sets up a WordPress instance using a collection of environment variable
 | `FEATURE_COMMENTS` | Enable comments and related features | `true` |
 | `FEATURE_EMOJI` | Enable support for emojis in older browsers | `true` |
 | `FEATURE_OEMBED` | Enable oEmbed and related features | `true` |
+| `FEATURE_RANDOM` | Enable [random content redirect](https://make.wordpress.org/core/2026/11/05/your-content-is-going-to-get-more-random/) | `true` |
 | `FEATURE_XMLRPC` | Enable XML-RPC (incl. pingbacks) | `true` |
 | `SALT_AUTH_KEY` | Cryptographically strong and random key | `put your uni…` |
 | `SALT_SECURE_AUTH_KEY` | Cryptographically strong and random key | `put your uni…` |
@@ -185,4 +186,4 @@ composer require sentry/sentry:^4.0
 
 ## Credits
 
-Created and maintained by [Wierk](https://wierk.lu/?utm_source=envpress&utm_medium=referral&utm_campaign=open_source_projects) and [contributors](https://github.com/wierkstudio/envpress/graphs/contributors). Released under the [MIT license](./LICENSE.txt).
+Created and maintained by [wierk](https://wierk.lu/?utm_source=envpress&utm_medium=referral&utm_campaign=open_source_projects) and [contributors](https://github.com/wierkstudio/envpress/graphs/contributors). Released under the [MIT license](./LICENSE.txt).
