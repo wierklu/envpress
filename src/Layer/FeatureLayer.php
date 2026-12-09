@@ -72,6 +72,10 @@ class FeatureLayer implements LayerInterface
             $this->disableOembed();
         }
 
+        if (!Env::getBool('FEATURE_RANDOM', true)) {
+            $this->disableRandom();
+        }
+
         if (!Env::getBool('FEATURE_XMLRPC')) {
             $this->disableXMLRPC();
         }
@@ -171,6 +175,16 @@ class FeatureLayer implements LayerInterface
 
         // Disable oEmbed related JavaScript from frontend and backend
         remove_action('wp_head', 'wp_oembed_add_host_js');
+    }
+
+    /**
+     * Disable random content redirect (introduced in WordPress 7.2).
+     *
+     * @return void
+     */
+    private function disableRandom(): void
+    {
+        add_filter('wp_enable_random_content_redirect', '__return_false');
     }
 
     /**
