@@ -9,7 +9,7 @@ use EnvPress\Util\Plugin;
 use WP_Error;
 
 /**
- * Configure Sentry error reporting for backend and frontend.
+ * Configure Sentry error reporting for PHP.
  *
  * @see https://docs.sentry.io/platforms/php/
  */
@@ -150,12 +150,6 @@ class SentryLayer implements LayerInterface
     public function applyAfterMupluginsLoaded(): void
     {
         add_action('wp_mail_failed', [$this, 'captureWpError']);
-
-        if (!is_admin()) {
-            // Hook `wp_head` with priority 0 to ensure the Sentry scripts are
-            // loaded before `wp_enqueue_scripts` (priority 1) is triggered.
-            add_action('wp_head', [$this, 'applyHtmlCode'], 0);
-        }
     }
 
     /**
@@ -171,27 +165,5 @@ class SentryLayer implements LayerInterface
             // TODO: Expand this naive implementation
             \Sentry\captureMessage('WP_Error: ' . $error->get_error_message());
         }
-    }
-
-    /**
-     * Apply the frontend Sentry code.
-     *
-     * @return void
-     */
-    public function applyHtmlCode(): void
-    {
-        $options = [
-            'dsn' => $this->getSentryDsn(),
-            'environment' => $this->getEnvironment(),
-            'release' => $this->getRelease(),
-        ];
-?>
-<script
-  src="https://browser.sentry-cdn.com/9.19.0/bundle.min.js"
-  integrity="sha384-a5/JEdXBrJvePlxBAPLiPOjOu08fCqCX0LAknGJgSMUUJmeDd3dJM3yhAgdH1qFb"
-  crossorigin="anonymous"
-></script>
-<script>Sentry.init(<?php echo json_encode($options); ?>)</script>
-<?php
     }
 }
